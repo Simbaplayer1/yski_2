@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://d1wt5kpqwr542"]
+
+[ext_resource type="Script" uid="uid://dlgft887uw5ei" path="res://components/ui/main_menu/main_menu.gd" id="1_xvr1m"]
+[ext_resource type="PackedScene" uid="uid://rlafkxnmofu" path="res://components/ui/background/background.tscn" id="2_iu3dc"]
+[ext_resource type="Texture2D" uid="uid://dg4yc6fp8nebg" path="res://art/title.png" id="3_aeiwq"]
+[ext_resource type="PackedScene" uid="uid://ggrgcq2guctk" path="res://components/ui/effects/effetcts_layer.tscn" id="4_cqylr"]
+
+[node name="MainMenu" type="Control" unique_id=1155340841]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xvr1m")
+
+[node name="Background" parent="." unique_id=1504217354 instance=ExtResource("2_iu3dc")]
+layout_mode = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1530155087]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=2112306322]
+layout_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=569896315]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HSeparator4" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=332485184]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=2132589543]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=620133517]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HSeparator3" type="HSeparator" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=2084170865]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=1886498889]
+custom_minimum_size = Vector2(0, 25.82)
+layout_mode = 2
+size_flags_vertical = 0
+texture = ExtResource("3_aeiwq")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="HSeparator2" type="HSeparator" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=1737015633]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HSeparator3" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=1695193319]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=978583335]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_constants/separation = 6
+
+[node name="PlayButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=272723874]
+layout_mode = 2
+text = "Play"
+
+[node name="SettingsButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1561558269]
+layout_mode = 2
+text = "Settings"
+
+[node name="QuitButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1895887012]
+layout_mode = 2
+text = "Quit"
+
+[node name="SelectSaveButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=983426957]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+text = "Select Save"
+
+[node name="HSeparator2" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=1062835456]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="EffetctsLayer" parent="." unique_id=1789041077 instance=ExtResource("4_cqylr")]
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/SelectSaveButton" to="." method="_on_select_save_button_pressed"]

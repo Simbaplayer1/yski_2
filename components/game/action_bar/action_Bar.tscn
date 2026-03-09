@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://djg6ctisl412v"]
+
+[ext_resource type="Theme" uid="uid://djdwy8xkgg0bi" path="res://themes/colors/blue.tres" id="1_1aen0"]
+[ext_resource type="Script" uid="uid://b5slxfw6txnt5" path="res://components/game/action_bar/action_bar.gd" id="1_jkgy3"]
+[ext_resource type="Theme" uid="uid://b4swp754eb6aj" path="res://themes/colors/yellow.tres" id="2_0uv7l"]
+[ext_resource type="Theme" uid="uid://bj5j1vat5si7x" path="res://themes/colors/green.tres" id="3_jkgy3"]
+
+[node name="ActionBar" type="PanelContainer" unique_id=2128968226]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -32.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 6
+script = ExtResource("1_jkgy3")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1521046681]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1425347785]
+layout_mode = 2
+theme_override_constants/separation = 7
+alignment = 1
+
+[node name="PlayButton" type="Button" parent="MarginContainer/HBoxContainer" unique_id=995865620]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_1aen0")
+theme_override_font_sizes/font_size = 7
+text = "Play"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=346469234]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_constants/separation = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=146342311]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/normal_font_size = 7
+text = "Sort"
+fit_content = true
+autowrap_mode = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1133183720]
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="SortColorButton" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=497432499]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("2_0uv7l")
+theme_override_font_sizes/font_size = 4
+toggle_mode = true
+text = "Color"
+
+[node name="SortRankButton" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1679351122]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("3_jkgy3")
+theme_override_font_sizes/font_size = 4
+toggle_mode = true
+text = "Rank"
+
+[node name="EndTurnButton" type="Button" parent="MarginContainer/HBoxContainer" unique_id=1155641865]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 7
+text = "End
+turn"
+
+[connection signal="pressed" from="MarginContainer/HBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="toggled" from="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/SortColorButton" to="." method="_on_sort_color_button_toggled"]
+[connection signal="toggled" from="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/SortRankButton" to="." method="_on_sort_rank_button_toggled"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/EndTurnButton" to="." method="_on_end_turn_button_pressed"]

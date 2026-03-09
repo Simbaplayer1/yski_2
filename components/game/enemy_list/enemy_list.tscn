@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://c80j2iomtkxpa"]
+
+[ext_resource type="Script" uid="uid://buciww4qw740l" path="res://components/game/enemy_list/enemy_list.gd" id="1_r50hw"]
+[ext_resource type="PackedScene" uid="uid://chkg0rikvdiqh" path="res://components/game/enemy_list/enemy_item/enemy_item.tscn" id="2_yyg3d"]
+[ext_resource type="Theme" uid="uid://becc8ojgur3q0" path="res://themes/colors/black.tres" id="3_26yq7"]
+
+[node name="EnemyList" type="PanelContainer" unique_id=1440580907]
+offset_right = 131.0
+offset_bottom = 22.0
+script = ExtResource("1_r50hw")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=589652246]
+layout_mode = 2
+
+[node name="EnemyItemContainer" type="HBoxContainer" parent="MarginContainer" unique_id=561389941]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 6
+
+[node name="EnemyItem" parent="MarginContainer/EnemyItemContainer" unique_id=1498557271 instance=ExtResource("2_yyg3d")]
+layout_mode = 2
+theme = ExtResource("3_26yq7")
+
+[node name="EnemyItem2" parent="MarginContainer/EnemyItemContainer" unique_id=1025309880 instance=ExtResource("2_yyg3d")]
+layout_mode = 2
+theme = ExtResource("3_26yq7")
+
+[node name="EnemyItem3" parent="MarginContainer/EnemyItemContainer" unique_id=985735940 instance=ExtResource("2_yyg3d")]
+layout_mode = 2
+theme = ExtResource("3_26yq7")

@@ -1,0 +1,159 @@
+[gd_scene format=3 uid="uid://brcf4n7me32mh"]
+
+[ext_resource type="Theme" uid="uid://80di4g81e0qu" path="res://themes/empty.tres" id="1_as5oj"]
+[ext_resource type="Script" uid="uid://txkjobj46mp8" path="res://components/game/card/card.gd" id="2_2w6vh"]
+[ext_resource type="Script" uid="uid://baynojsj0kr87" path="res://resource_scripts/round/card/card_color.gd" id="3_4n32b"]
+[ext_resource type="Theme" uid="uid://bj5j1vat5si7x" path="res://themes/colors/green.tres" id="3_h401m"]
+[ext_resource type="Texture2D" uid="uid://yqi7rqyy2qj7" path="res://art/card/card_template_0.png" id="3_nfmll"]
+[ext_resource type="Script" uid="uid://j1fci24nmeha" path="res://components/game/card/button.gd" id="4_2l4e7"]
+[ext_resource type="Script" uid="uid://b2x256jj6gpwi" path="res://resource_scripts/round/card/card_action.gd" id="4_040ab"]
+[ext_resource type="Script" uid="uid://dy5so8wwafort" path="res://components/game/card/texture.gd" id="4_nfmll"]
+[ext_resource type="Script" uid="uid://p4gfvyv5p38p" path="res://components/game/card/tooltip_panel.gd" id="4_pfj1i"]
+[ext_resource type="Script" uid="uid://duhwn36xaod10" path="res://resource_scripts/round/card/card_rank.gd" id="5_danlk"]
+[ext_resource type="Script" uid="uid://8mxjfppxm4me" path="res://resource_scripts/round/card/card.gd" id="6_7wosd"]
+
+[sub_resource type="Resource" id="Resource_nlysp"]
+script = ExtResource("3_4n32b")
+name = "red"
+background = Color(0.13025263, 0.2803111, 0.36602315, 1)
+shadow = Color(0.56588215, 0.4145181, 0.50249654, 1)
+metadata/_custom_type_script = "uid://baynojsj0kr87"
+
+[sub_resource type="Resource" id="Resource_voutc"]
+script = ExtResource("5_danlk")
+name = "zero"
+metadata/_custom_type_script = "uid://duhwn36xaod10"
+
+[sub_resource type="Resource" id="Resource_0er71"]
+script = ExtResource("6_7wosd")
+color = SubResource("Resource_nlysp")
+rank = SubResource("Resource_voutc")
+metadata/_custom_type_script = "uid://8mxjfppxm4me"
+
+[node name="Card" type="Control" unique_id=209847442]
+custom_minimum_size = Vector2(16.5, 26.25)
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -8.25
+offset_top = -13.125
+offset_right = 8.25
+offset_bottom = 13.125
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme = ExtResource("1_as5oj")
+script = ExtResource("2_2w6vh")
+card = SubResource("Resource_0er71")
+
+[node name="ValidLabel" type="LineEdit" parent="." unique_id=605600055]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 41.0
+offset_right = -2.0
+offset_bottom = 18.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_h401m")
+theme_override_font_sizes/font_size = 5
+text = "Valid"
+alignment = 1
+expand_to_text_length = true
+
+[node name="Button" type="Button" parent="." unique_id=1216157325 node_paths=PackedStringArray("card_ui")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(16.5, 26.25)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+toggle_mode = true
+script = ExtResource("4_2l4e7")
+card_ui = NodePath("..")
+
+[node name="TooltipPanel" type="LineEdit" parent="Button" unique_id=2135855230 node_paths=PackedStringArray("card_ui")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -16.0
+offset_top = -14.0
+offset_right = 16.0
+offset_bottom = -2.0
+grow_horizontal = 2
+theme_override_colors/font_uneditable_color = Color(0.8745098, 0.8745098, 0.8745098, 1)
+theme_override_font_sizes/font_size = 6
+text = "Red One"
+alignment = 1
+editable = false
+expand_to_text_length = true
+context_menu_enabled = false
+emoji_menu_enabled = false
+shortcut_keys_enabled = false
+middle_mouse_paste_enabled = false
+selecting_enabled = false
+deselect_on_focus_loss_enabled = false
+drag_and_drop_selection_enabled = false
+virtual_keyboard_enabled = false
+script = ExtResource("4_pfj1i")
+card_ui = NodePath("../..")
+
+[node name="Texture" type="TextureRect" parent="Button" unique_id=716680425 node_paths=PackedStringArray("card_ui")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(16.5, 26.25)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 26.25
+grow_horizontal = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("3_nfmll")
+expand_mode = 5
+script = ExtResource("4_nfmll")
+card_ui = NodePath("../..")
+
+[node name="PlayBox" type="Button" parent="." unique_id=431443368]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -17.0
+offset_top = -43.0
+offset_right = 17.0
+offset_bottom = -27.0
+grow_horizontal = 2
+mouse_filter = 2
+text = "Play"
+
+[node name="LineEdit" type="LineEdit" parent="PlayBox" unique_id=892225319]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Play"
+alignment = 1
+
+[connection signal="ready" from="." to="Button" method="_on_card_ready"]
+[connection signal="ready" from="." to="Button/TooltipPanel" method="_on_card_ready"]
+[connection signal="ready" from="." to="Button/Texture" method="_on_card_ready"]
+[connection signal="mouse_entered" from="Button" to="Button" method="_on_mouse_entered"]
+[connection signal="mouse_entered" from="Button" to="Button/TooltipPanel" method="_on_button_mouse_entered"]
+[connection signal="mouse_exited" from="Button" to="Button" method="_on_mouse_exited"]
+[connection signal="mouse_exited" from="Button" to="Button/TooltipPanel" method="_on_button_mouse_exited"]
+[connection signal="selection_toggled" from="Button" to="." method="_on_button_selection_toggled"]
+[connection signal="toggled" from="Button" to="Button" method="_on_toggled"]

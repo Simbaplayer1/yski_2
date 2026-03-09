@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://dt3dubsb87d4l"]
+
+[ext_resource type="Script" uid="uid://ct3tbs40t8okg" path="res://components/ui/round_status/round_status.gd" id="1_tfg6f"]
+
+[node name="RoundStatus" type="PanelContainer" unique_id=1746547285]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -37.0
+offset_right = 37.0
+offset_bottom = 37.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+script = ExtResource("1_tfg6f")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=854513622]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=162965622]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="CharacterNameLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=1844289765]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 6
+text = "Name"
+fit_content = true
+autowrap_mode = 0
+
+[node name="ActiveRunLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=1419218704]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 6
+text = "Active Run: None"
+fit_content = true
+autowrap_mode = 0
+
+[node name="ScoreLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=431710708]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 6
+text = "Score: 0"
+fit_content = true
+autowrap_mode = 0
+
+[node name="Money" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=874037542]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 6
+text = "Money: $0"
+fit_content = true
+autowrap_mode = 0

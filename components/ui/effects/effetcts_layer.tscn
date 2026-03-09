@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://ggrgcq2guctk"]
+
+[ext_resource type="PackedScene" uid="uid://jlfui4xnqlhv" path="res://components/ui/effects/crt_effect.tscn" id="1_o1kmx"]
+
+[node name="EffetctsLayer" type="CanvasLayer" unique_id=1789041077]
+
+[node name="CRTEffect" parent="." unique_id=686190331 instance=ExtResource("1_o1kmx")]
+visible = false
+mouse_filter = 2

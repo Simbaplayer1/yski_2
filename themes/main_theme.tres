@@ -1,0 +1,110 @@
+[gd_resource type="Theme" format=3 uid="uid://d1w7ro3dinekx"]
+
+[ext_resource type="StyleBox" uid="uid://dnqvoglpwgk3b" path="res://themes/button/black/black_normal.tres" id="1_1mjdo"]
+[ext_resource type="StyleBox" uid="uid://d1r6q8ehcjk14" path="res://themes/button/red/red_hover.tres" id="1_puucq"]
+[ext_resource type="Texture2D" uid="uid://s5aimioiubva" path="res://art/button.png" id="1_rjgu6"]
+[ext_resource type="StyleBox" uid="uid://bcqc1x1rw1lvj" path="res://themes/button/red/red_hover_pressed.tres" id="2_1mjdo"]
+[ext_resource type="StyleBox" uid="uid://bkndre5508yig" path="res://themes/button/red/red_normal.tres" id="3_s5e0q"]
+[ext_resource type="StyleBox" uid="uid://c03u7078jvdrg" path="res://themes/button/red/red_pressed.tres" id="4_0x86e"]
+[ext_resource type="Texture2D" uid="uid://ba1pka7dc3222" path="res://art/arrow.png" id="6_uobgu"]
+[ext_resource type="StyleBox" uid="uid://dkahhgv3ua2wn" path="res://themes/panels/black/black_panel.tres" id="7_1mjdo"]
+[ext_resource type="StyleBox" uid="uid://1or14114sc14" path="res://themes/panels/red/red_panel.tres" id="7_puucq"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_s5e0q"]
+color = Color(0.37499145, 0.40467086, 0.49407005, 1)
+thickness = 3
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_0x86e"]
+color = Color(0.45207304, 0.48152924, 0.57763344, 1)
+thickness = 3
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_1mjdo"]
+thickness = 6
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vu6l5"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ydht1"]
+load_path = "res://.godot/imported/button.png-1f68e7b78177d0565448e8f1f83f3185.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g21io"]
+atlas = SubResource("CompressedTexture2D_ydht1")
+region = Rect2(12, 0, 12, 12)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7ceur"]
+texture = SubResource("AtlasTexture_g21io")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 5.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uobgu"]
+atlas = ExtResource("1_rjgu6")
+region = Rect2(0, 0, 12, 12)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1mjdo"]
+texture = SubResource("AtlasTexture_uobgu")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 5.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_vu6l5"]
+load_path = "res://.godot/imported/button.png-1f68e7b78177d0565448e8f1f83f3185.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8gw6x"]
+atlas = SubResource("CompressedTexture2D_vu6l5")
+region = Rect2(12, 0, 12, 12)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_g21io"]
+texture = SubResource("AtlasTexture_8gw6x")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 5.0
+expand_margin_left = 3.0
+expand_margin_top = 1.0
+expand_margin_right = 3.0
+expand_margin_bottom = 1.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ceur"]
+atlas = ExtResource("1_rjgu6")
+region = Rect2(0, 0, 12, 12)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_puucq"]
+texture = SubResource("AtlasTexture_7ceur")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 5.0
+expand_margin_left = 3.0
+expand_margin_top = 1.0
+expand_margin_right = 3.0
+expand_margin_bottom = 1.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ydht1"]
+
+[resource]
+Button/font_sizes/font_size = 8
+Button/styles/disabled = ExtResource("1_1mjdo")
+Button/styles/hover = ExtResource("1_puucq")
+Button/styles/hover_pressed = ExtResource("2_1mjdo")
+Button/styles/normal = ExtResource("3_s5e0q")
+Button/styles/pressed = ExtResource("4_0x86e")
+HScrollBar/styles/grabber = SubResource("StyleBoxLine_s5e0q")
+HScrollBar/styles/grabber_highlight = SubResource("StyleBoxLine_0x86e")
+HScrollBar/styles/grabber_pressed = SubResource("StyleBoxLine_0x86e")
+HScrollBar/styles/scroll = SubResource("StyleBoxLine_1mjdo")
+HSeparator/styles/separator = SubResource("StyleBoxEmpty_vu6l5")
+LineEdit/font_sizes/font_size = 8
+LineEdit/styles/normal = ExtResource("7_puucq")
+LineEdit/styles/read_only = ExtResource("7_puucq")
+OptionButton/icons/arrow = ExtResource("6_uobgu")
+PanelContainer/styles/panel = ExtResource("7_1mjdo")
+PopupMenu/font_sizes/font_size = 10
+PopupMenu/styles/hover = SubResource("StyleBoxTexture_7ceur")
+PopupMenu/styles/panel = SubResource("StyleBoxTexture_1mjdo")
+RichTextLabel/font_sizes/normal_font_size = 10
+TextEdit/font_sizes/font_size = 8
+TextEdit/styles/focus = SubResource("StyleBoxTexture_g21io")
+TextEdit/styles/normal = SubResource("StyleBoxTexture_puucq")
+VSeparator/styles/separator = SubResource("StyleBoxEmpty_ydht1")

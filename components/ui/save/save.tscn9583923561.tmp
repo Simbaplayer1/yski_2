@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://c8j3yigvsbd60"]
+
+[ext_resource type="Script" uid="uid://r8i2m86u8shw" path="res://components/ui/save/save.gd" id="1_jj4dy"]
+[ext_resource type="PackedScene" uid="uid://rlafkxnmofu" path="res://components/ui/background/background.tscn" id="2_8ombq"]
+[ext_resource type="PackedScene" uid="uid://dt3dubsb87d4l" path="res://components/ui/round_status/round_status.tscn" id="3_8ombq"]
+
+[node name="Save" type="Control" unique_id=308357387]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jj4dy")
+
+[node name="Background" parent="." unique_id=1504217354 instance=ExtResource("2_8ombq")]
+layout_mode = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1802778155]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 23.0
+text = "Save"
+fit_content = true
+autowrap_mode = 0
+
+[node name="StartRunButton" type="Button" parent="." unique_id=1117975279]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -57.0
+offset_top = 67.0
+offset_right = 57.0
+offset_bottom = 98.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Start new run"
+
+[node name="ContinueRunButton" type="Button" parent="." unique_id=646313112]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -57.0
+offset_top = 21.0
+offset_right = 57.0
+offset_bottom = 52.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Continue"
+
+[node name="BackButton" type="Button" parent="." unique_id=1541691637]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -31.0
+offset_right = 70.0
+grow_vertical = 0
+text = "Go back"
+
+[node name="RoundStatus" parent="." unique_id=1695146784 instance=ExtResource("3_8ombq")]
+layout_mode = 1
+
+[connection signal="pressed" from="StartRunButton" to="." method="_on_start_run_button_pressed"]
+[connection signal="pressed" from="ContinueRunButton" to="." method="_on_continue_run_button_pressed"]
+[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]

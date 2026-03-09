@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://bm5o7sogyash1"]
+
+[ext_resource type="Script" uid="uid://bdo84ws2sejln" path="res://components/game/hand/enemy_hand/enemy_hand.gd" id="1_6vvoi"]
+[ext_resource type="PackedScene" uid="uid://c80j2iomtkxpa" path="res://components/game/enemy_list/enemy_list.tscn" id="1_hql1q"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ga3hi"]
+load_path = "res://.godot/imported/panel.png-44ce4ba3ab3a7afd0b84e28fc7225e9d.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7kqta"]
+atlas = SubResource("CompressedTexture2D_ga3hi")
+region = Rect2(0, 60, 12, 12)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uffft"]
+texture = SubResource("AtlasTexture_7kqta")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 4.0
+region_rect = Rect2(0, 0, 12, 12)
+
+[node name="EnemyHand" type="VBoxContainer" unique_id=1061737735]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 45.0
+grow_horizontal = 2
+size_flags_vertical = 10
+script = ExtResource("1_6vvoi")
+
+[node name="EnemyList" parent="." unique_id=1695585830 instance=ExtResource("1_hql1q")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=242272248]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_uffft")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=56754201]
+clip_contents = true
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 2
+
+[node name="CardContainerGrid" type="Control" parent="PanelContainer/MarginContainer" unique_id=1212041584]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 26.25)
+layout_mode = 2

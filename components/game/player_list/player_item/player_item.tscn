@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://ubwah5r402r4"]
+
+[node name="PlayerItem" type="PanelContainer" unique_id=548065734]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -12.5
+offset_right = 22.5
+offset_bottom = 23.0
+grow_horizontal = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2018003193]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1317131534]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=391484997]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 5
+text = "Player 1"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=659467331]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 5
+text = "07 Cards"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1

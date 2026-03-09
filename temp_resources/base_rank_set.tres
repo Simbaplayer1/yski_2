@@ -1,0 +1,79 @@
+[gd_resource type="Resource" script_class="RankSet" format=3 uid="uid://bqfl2qr5ucdrq"]
+
+[ext_resource type="Script" uid="uid://duhwn36xaod10" path="res://resource_scripts/round/card/card_rank.gd" id="1_oruhh"]
+[ext_resource type="Script" uid="uid://cp2dwuug77sty" path="res://resource_scripts/round/card/rank_set.gd" id="2_4qfxr"]
+[ext_resource type="Script" uid="uid://b2x256jj6gpwi" path="res://resource_scripts/round/card/card_action.gd" id="2_wks2s"]
+
+[sub_resource type="Resource" id="Resource_kfeg3"]
+script = ExtResource("1_oruhh")
+name = "Zero"
+metadata/_custom_type_script = "uid://duhwn36xaod10"
+
+[sub_resource type="Resource" id="Resource_n0rfu"]
+script = ExtResource("1_oruhh")
+name = "One"
+value = 1
+index = 1
+metadata/_custom_type_script = "uid://duhwn36xaod10"
+
+[sub_resource type="Resource" id="Resource_5plq1"]
+script = ExtResource("1_oruhh")
+name = "Two"
+value = 2
+index = 2
+metadata/_custom_type_script = "uid://duhwn36xaod10"
+
+[sub_resource type="Resource" id="Resource_4qfxr"]
+script = ExtResource("1_oruhh")
+name = "Three"
+value = 3
+index = 3
+metadata/_custom_type_script = "uid://duhwn36xaod10"
+
+[sub_resource type="Resource" id="Resource_wks2s"]
+script = ExtResource("1_oruhh")
+name = "Four"
+value = 4
+index = 4
+metadata/_custom_type_script = "uid://duhwn36xaod10"
+
+[sub_resource type="Resource" id="Resource_oh8ck"]
+script = ExtResource("1_oruhh")
+name = "Five"
+value = 5
+index = 5
+metadata/_custom_type_script = "uid://duhwn36xaod10"
+
+[sub_resource type="Resource" id="Resource_sg80w"]
+script = ExtResource("1_oruhh")
+name = "Six"
+value = 6
+index = 6
+metadata/_custom_type_script = "uid://duhwn36xaod10"
+
+[sub_resource type="Resource" id="Resource_uqu2x"]
+script = ExtResource("1_oruhh")
+name = "Seven"
+value = 7
+index = 7
+metadata/_custom_type_script = "uid://duhwn36xaod10"
+
+[sub_resource type="Resource" id="Resource_h1hfh"]
+script = ExtResource("1_oruhh")
+name = "Eight"
+value = 8
+index = 8
+metadata/_custom_type_script = "uid://duhwn36xaod10"
+
+[sub_resource type="Resource" id="Resource_woiyo"]
+script = ExtResource("1_oruhh")
+name = "Nine"
+value = 9
+index = 9
+metadata/_custom_type_script = "uid://duhwn36xaod10"
+
+[resource]
+script = ExtResource("2_4qfxr")
+name = "Base set"
+ranks = Array[ExtResource("1_oruhh")]([SubResource("Resource_kfeg3"), SubResource("Resource_n0rfu"), SubResource("Resource_5plq1"), SubResource("Resource_4qfxr"), SubResource("Resource_wks2s"), SubResource("Resource_oh8ck"), SubResource("Resource_sg80w"), SubResource("Resource_uqu2x"), SubResource("Resource_h1hfh"), SubResource("Resource_woiyo")])
+metadata/_custom_type_script = "uid://cp2dwuug77sty"

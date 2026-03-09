@@ -1,0 +1,65 @@
+[gd_resource type="Resource" script_class="RankSet" format=3 uid="uid://c2orrvevystn7"]
+
+[ext_resource type="Script" uid="uid://duhwn36xaod10" path="res://resource_scripts/round/card/card_rank.gd" id="1_u6gas"]
+[ext_resource type="Script" uid="uid://b2x256jj6gpwi" path="res://resource_scripts/round/card/card_action.gd" id="2_k36vy"]
+[ext_resource type="Script" uid="uid://cp2dwuug77sty" path="res://resource_scripts/round/card/rank_set.gd" id="3_i27dn"]
+
+[sub_resource type="Resource" id="Resource_aui07"]
+script = ExtResource("2_k36vy")
+type = 1
+strength = 1
+metadata/_custom_type_script = "uid://b2x256jj6gpwi"
+
+[sub_resource type="Resource" id="Resource_hnfir"]
+script = ExtResource("1_u6gas")
+name = "Skip"
+value = 12
+index = 10
+actions = Array[ExtResource("2_k36vy")]([SubResource("Resource_aui07")])
+metadata/_custom_type_script = "uid://duhwn36xaod10"
+
+[sub_resource type="Resource" id="Resource_u6gas"]
+script = ExtResource("2_k36vy")
+type = 3
+metadata/_custom_type_script = "uid://b2x256jj6gpwi"
+
+[sub_resource type="Resource" id="Resource_k36vy"]
+script = ExtResource("1_u6gas")
+name = "Skip all"
+value = 10
+index = 11
+actions = Array[ExtResource("2_k36vy")]([SubResource("Resource_u6gas")])
+metadata/_custom_type_script = "uid://duhwn36xaod10"
+
+[sub_resource type="Resource" id="Resource_i27dn"]
+script = ExtResource("2_k36vy")
+type = 2
+metadata/_custom_type_script = "uid://b2x256jj6gpwi"
+
+[sub_resource type="Resource" id="Resource_64c3x"]
+script = ExtResource("1_u6gas")
+name = "Reverse"
+value = 12
+index = 12
+actions = Array[ExtResource("2_k36vy")]([SubResource("Resource_i27dn")])
+metadata/_custom_type_script = "uid://duhwn36xaod10"
+
+[sub_resource type="Resource" id="Resource_slymd"]
+script = ExtResource("2_k36vy")
+type = 1
+strength = 2
+metadata/_custom_type_script = "uid://b2x256jj6gpwi"
+
+[sub_resource type="Resource" id="Resource_w84q6"]
+script = ExtResource("1_u6gas")
+name = "Skip Twice"
+value = 15
+index = 17
+actions = Array[ExtResource("2_k36vy")]([SubResource("Resource_slymd")])
+metadata/_custom_type_script = "uid://duhwn36xaod10"
+
+[resource]
+script = ExtResource("3_i27dn")
+name = "Defence Set"
+ranks = Array[ExtResource("1_u6gas")]([SubResource("Resource_hnfir"), SubResource("Resource_k36vy"), SubResource("Resource_64c3x"), SubResource("Resource_w84q6")])
+metadata/_custom_type_script = "uid://cp2dwuug77sty"

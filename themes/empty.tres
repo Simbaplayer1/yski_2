@@ -1,0 +1,97 @@
+[gd_resource type="Theme" format=3 uid="uid://80di4g81e0qu"]
+
+[ext_resource type="Texture2D" uid="uid://s5aimioiubva" path="res://art/button.png" id="1_rjgu6"]
+[ext_resource type="Texture2D" uid="uid://cgsht51brpawr" path="res://art/panel.png" id="2_vu6l5"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8gw6x"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vu6l5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_puucq"]
+atlas = ExtResource("2_vu6l5")
+region = Rect2(0, 0, 12, 12)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_s5e0q"]
+texture = SubResource("AtlasTexture_puucq")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ydht1"]
+load_path = "res://.godot/imported/button.png-1f68e7b78177d0565448e8f1f83f3185.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g21io"]
+atlas = SubResource("CompressedTexture2D_ydht1")
+region = Rect2(12, 0, 12, 12)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7ceur"]
+texture = SubResource("AtlasTexture_g21io")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 5.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uobgu"]
+atlas = ExtResource("1_rjgu6")
+region = Rect2(0, 0, 12, 12)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1mjdo"]
+texture = SubResource("AtlasTexture_uobgu")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 5.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_vu6l5"]
+load_path = "res://.godot/imported/button.png-1f68e7b78177d0565448e8f1f83f3185.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8gw6x"]
+atlas = SubResource("CompressedTexture2D_vu6l5")
+region = Rect2(12, 0, 12, 12)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_g21io"]
+texture = SubResource("AtlasTexture_8gw6x")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 5.0
+expand_margin_left = 3.0
+expand_margin_top = 1.0
+expand_margin_right = 3.0
+expand_margin_bottom = 1.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ceur"]
+atlas = ExtResource("1_rjgu6")
+region = Rect2(0, 0, 12, 12)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_puucq"]
+texture = SubResource("AtlasTexture_7ceur")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 5.0
+expand_margin_left = 3.0
+expand_margin_top = 1.0
+expand_margin_right = 3.0
+expand_margin_bottom = 1.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ydht1"]
+
+[resource]
+Button/font_sizes/font_size = 8
+Button/styles/disabled = SubResource("StyleBoxEmpty_8gw6x")
+Button/styles/focus = SubResource("StyleBoxEmpty_8gw6x")
+Button/styles/hover = SubResource("StyleBoxEmpty_8gw6x")
+Button/styles/hover_pressed = SubResource("StyleBoxEmpty_8gw6x")
+Button/styles/normal = SubResource("StyleBoxEmpty_8gw6x")
+Button/styles/pressed = SubResource("StyleBoxEmpty_8gw6x")
+HSeparator/styles/separator = SubResource("StyleBoxEmpty_vu6l5")
+PanelContainer/styles/panel = SubResource("StyleBoxTexture_s5e0q")
+PopupMenu/styles/hover = SubResource("StyleBoxTexture_7ceur")
+PopupMenu/styles/panel = SubResource("StyleBoxTexture_1mjdo")
+RichTextLabel/font_sizes/normal_font_size = 10
+TextEdit/font_sizes/font_size = 8
+TextEdit/styles/focus = SubResource("StyleBoxTexture_g21io")
+TextEdit/styles/normal = SubResource("StyleBoxTexture_puucq")
+VSeparator/styles/separator = SubResource("StyleBoxEmpty_ydht1")

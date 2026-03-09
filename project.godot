@@ -1,0 +1,65 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="YKSI"
+config/description="A UNO like card game"
+config/version="0.1.3"
+run/main_scene="uid://d1wt5kpqwr542"
+config/features=PackedStringArray("4.6", "Mobile")
+boot_splash/bg_color=Color(0.078431375, 0.0627451, 0.07450981, 1)
+boot_splash/stretch_mode=0
+boot_splash/use_filter=false
+boot_splash/image="uid://dg4yc6fp8nebg"
+config/icon="uid://gcfted72qg5f"
+boot_splash/minimum_display_time=1500
+
+[autoload]
+
+Path="*uid://1nwuvruop2vh"
+Game="*uid://dxtduf8nj2t30"
+Format="*uid://18uie00a84ug"
+
+[display]
+
+window/size/viewport_width=180
+window/size/viewport_height=320
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=1
+
+[file_customization]
+
+folder_colors={
+"res://art/": "pink",
+"res://components/": "blue",
+"res://components/game/": "teal",
+"res://components/game/round/": "blue",
+"res://resource_scripts/": "yellow",
+"res://resources/": "green",
+"res://scripts/": "orange"
+}
+
+[gui]
+
+theme/custom="uid://d1w7ro3dinekx"
+theme/custom_font="uid://dqitery72q11u"
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0
+rendering_device/driver.windows="d3d12"
+renderer/rendering_method="mobile"
+textures/vram_compression/import_etc2_astc=true

@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://rlafkxnmofu"]
+
+[ext_resource type="Texture2D" uid="uid://ciw8jej258c1x" path="res://art/background.png" id="1_lu5s5"]
+
+[node name="Background" type="Control" unique_id=1504217354]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_lock_ = true
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=872107853]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.2, 0.22352941, 0.25490198, 1)
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=713919894]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_lu5s5")
+stretch_mode = 1

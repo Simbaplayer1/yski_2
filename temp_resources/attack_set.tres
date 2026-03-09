@@ -1,0 +1,74 @@
+[gd_resource type="Resource" script_class="RankSet" format=3 uid="uid://cipmxu6vag4q4"]
+
+[ext_resource type="Script" uid="uid://duhwn36xaod10" path="res://resource_scripts/round/card/card_rank.gd" id="1_ncngi"]
+[ext_resource type="Script" uid="uid://cp2dwuug77sty" path="res://resource_scripts/round/card/rank_set.gd" id="2_7kjf8"]
+[ext_resource type="Script" uid="uid://b2x256jj6gpwi" path="res://resource_scripts/round/card/card_action.gd" id="2_drk84"]
+
+[sub_resource type="Resource" id="Resource_aui07"]
+script = ExtResource("2_drk84")
+strength = 2
+metadata/_custom_type_script = "uid://b2x256jj6gpwi"
+
+[sub_resource type="Resource" id="Resource_hnfir"]
+script = ExtResource("1_ncngi")
+name = "Draw Two"
+value = 12
+index = 13
+actions = Array[ExtResource("2_drk84")]([SubResource("Resource_aui07")])
+metadata/_custom_type_script = "uid://duhwn36xaod10"
+
+[sub_resource type="Resource" id="Resource_drk84"]
+script = ExtResource("2_drk84")
+strength = 4
+metadata/_custom_type_script = "uid://b2x256jj6gpwi"
+
+[sub_resource type="Resource" id="Resource_7kjf8"]
+script = ExtResource("1_ncngi")
+name = "Draw Four"
+value = 15
+index = 14
+actions = Array[ExtResource("2_drk84")]([SubResource("Resource_drk84")])
+metadata/_custom_type_script = "uid://duhwn36xaod10"
+
+[sub_resource type="Resource" id="Resource_nt1ig"]
+script = ExtResource("2_drk84")
+strength = 2
+metadata/_custom_type_script = "uid://b2x256jj6gpwi"
+
+[sub_resource type="Resource" id="Resource_tsiia"]
+script = ExtResource("2_drk84")
+type = 2
+metadata/_custom_type_script = "uid://b2x256jj6gpwi"
+
+[sub_resource type="Resource" id="Resource_18iv2"]
+script = ExtResource("1_ncngi")
+name = "Reverse + Draw Two"
+value = 20
+index = 15
+actions = Array[ExtResource("2_drk84")]([SubResource("Resource_nt1ig"), SubResource("Resource_tsiia")])
+metadata/_custom_type_script = "uid://duhwn36xaod10"
+
+[sub_resource type="Resource" id="Resource_nbavm"]
+script = ExtResource("2_drk84")
+strength = 2
+metadata/_custom_type_script = "uid://b2x256jj6gpwi"
+
+[sub_resource type="Resource" id="Resource_l2ewn"]
+script = ExtResource("2_drk84")
+type = 1
+strength = 1
+metadata/_custom_type_script = "uid://b2x256jj6gpwi"
+
+[sub_resource type="Resource" id="Resource_5eat4"]
+script = ExtResource("1_ncngi")
+name = "Skip + Draw 2"
+value = 20
+index = 16
+actions = Array[ExtResource("2_drk84")]([SubResource("Resource_nbavm"), SubResource("Resource_l2ewn")])
+metadata/_custom_type_script = "uid://duhwn36xaod10"
+
+[resource]
+script = ExtResource("2_7kjf8")
+name = "Attack Set"
+ranks = Array[ExtResource("1_ncngi")]([SubResource("Resource_hnfir"), SubResource("Resource_7kjf8"), SubResource("Resource_18iv2"), SubResource("Resource_5eat4")])
+metadata/_custom_type_script = "uid://cp2dwuug77sty"

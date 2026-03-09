@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://kkmuaiue6d0a"]
+
+[ext_resource type="Script" uid="uid://be86ygd04mrmg" path="res://components/ui/new_save/new_save.gd" id="1_uj20h"]
+[ext_resource type="PackedScene" uid="uid://rlafkxnmofu" path="res://components/ui/background/background.tscn" id="2_ul7j6"]
+
+[node name="NewSave" type="Control" unique_id=1256913815]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_uj20h")
+
+[node name="Background" parent="." unique_id=1504217354 instance=ExtResource("2_ul7j6")]
+layout_mode = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1437196092]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 23.0
+text = "New save"
+fit_content = true
+autowrap_mode = 0
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=467665361]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1260867984]
+layout_mode = 2
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="CenterContainer/VBoxContainer" unique_id=1807447602]
+layout_mode = 2
+text = "Character name"
+fit_content = true
+autowrap_mode = 0
+
+[node name="CharacterNameText" type="TextEdit" parent="CenterContainer/VBoxContainer" unique_id=1232022982]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+placeholder_text = "..."
+scroll_fit_content_height = true
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CenterContainer/VBoxContainer" unique_id=47975599]
+layout_mode = 2
+text = "Difficulty"
+fit_content = true
+autowrap_mode = 0
+
+[node name="DifficultyOptionButton" type="OptionButton" parent="CenterContainer/VBoxContainer" unique_id=1424311276]
+unique_name_in_owner = true
+layout_mode = 2
+selected = 1
+item_count = 4
+popup/item_0/text = "Easy"
+popup/item_0/id = 0
+popup/item_1/text = "Medium"
+popup/item_1/id = 1
+popup/item_2/text = "Hard"
+popup/item_2/id = 2
+popup/item_3/text = "Extreme"
+popup/item_3/id = 3
+
+[node name="CreateButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=979746208]
+layout_mode = 2
+text = "Create new save"
+
+[node name="BackButton" type="Button" parent="." unique_id=708324717]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -8.0
+offset_right = 8.0
+grow_vertical = 0
+text = "Go back"
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/CreateButton" to="." method="_on_create_button_pressed"]
+[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]

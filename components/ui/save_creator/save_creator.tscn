@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://kkmuaiue6d0a"]
+
+[ext_resource type="Script" uid="uid://be86ygd04mrmg" path="res://components/ui/save_creator/save_creator.gd" id="1_uj20h"]
+[ext_resource type="PackedScene" uid="uid://rlafkxnmofu" path="res://components/ui/background/background.tscn" id="2_ul7j6"]
+[ext_resource type="PackedScene" uid="uid://ggrgcq2guctk" path="res://components/ui/effects/effetcts_layer.tscn" id="3_ta1xm"]
+
+[node name="NewSave" type="Control" unique_id=1256913815]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_uj20h")
+
+[node name="Background" parent="." unique_id=1504217354 instance=ExtResource("2_ul7j6")]
+layout_mode = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=896797430]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer" unique_id=1525815097]
+layout_mode = 2
+size_flags_vertical = 0
+text = "New save"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=403341458]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1260867984]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+alignment = 1
+
+[node name="SlotLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/VBoxContainer2" unique_id=1807447602]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Slot 1"
+fit_content = true
+autowrap_mode = 0
+
+[node name="RichTextLabel4" type="RichTextLabel" parent="MarginContainer/VBoxContainer/VBoxContainer2" unique_id=1643097502]
+layout_mode = 2
+text = "Character name"
+fit_content = true
+autowrap_mode = 0
+
+[node name="CharacterNameText" type="LineEdit" parent="MarginContainer/VBoxContainer/VBoxContainer2" unique_id=1269898872]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+placeholder_text = "..."
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/VBoxContainer2" unique_id=47975599]
+layout_mode = 2
+text = "Difficulty"
+fit_content = true
+autowrap_mode = 0
+
+[node name="DifficultyOptionButton" type="OptionButton" parent="MarginContainer/VBoxContainer/VBoxContainer2" unique_id=1424311276]
+unique_name_in_owner = true
+layout_mode = 2
+selected = 1
+item_count = 4
+popup/item_0/text = "Easy"
+popup/item_0/id = 0
+popup/item_1/text = "Medium"
+popup/item_1/id = 1
+popup/item_2/text = "Hard"
+popup/item_2/id = 2
+popup/item_3/text = "Extreme"
+popup/item_3/id = 3
+
+[node name="CreateButton" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer2" unique_id=979746208]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Create new save"
+
+[node name="BackButton" type="Button" parent="MarginContainer" unique_id=708324717]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+text = "Go back"
+
+[node name="EffetctsLayer" parent="." unique_id=1789041077 instance=ExtResource("3_ta1xm")]
+
+[connection signal="text_changed" from="MarginContainer/VBoxContainer/VBoxContainer2/CharacterNameText" to="." method="_on_character_name_text_text_changed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/VBoxContainer2/CreateButton" to="." method="_on_create_button_pressed"]
+[connection signal="pressed" from="MarginContainer/BackButton" to="." method="_on_back_button_pressed"]

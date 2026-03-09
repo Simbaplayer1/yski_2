@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://bxllb5sxbr08i"]
+
+[ext_resource type="Script" uid="uid://bt7qmspxrphdg" path="res://components/ui/blind_selector/blind_selector.gd" id="1_3fxg8"]
+[ext_resource type="PackedScene" uid="uid://rlafkxnmofu" path="res://components/ui/background/background.tscn" id="2_l1anp"]
+[ext_resource type="PackedScene" uid="uid://dt3dubsb87d4l" path="res://components/ui/round_status/round_status.tscn" id="3_cyemi"]
+[ext_resource type="PackedScene" uid="uid://5ox1lvdl0frf" path="res://components/ui/blind_selector/blind_item/blind_item.tscn" id="4_l1anp"]
+[ext_resource type="PackedScene" uid="uid://ggrgcq2guctk" path="res://components/ui/effects/effetcts_layer.tscn" id="5_cyemi"]
+
+[node name="BlindSelector" type="Control" unique_id=162800214]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3fxg8")
+
+[node name="Background" parent="." unique_id=1504217354 instance=ExtResource("2_l1anp")]
+layout_mode = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1782192602]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 16
+
+[node name="RoundStatus" parent="MarginContainer" unique_id=1695146784 instance=ExtResource("3_cyemi")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="MarginContainer" unique_id=1024681172]
+visible = false
+layout_mode = 2
+text = "Blind selector"
+fit_content = true
+autowrap_mode = 0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer" unique_id=52994041]
+visible = false
+layout_mode = 2
+size_flags_vertical = 0
+text = "New save"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=971081257]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="SaveItemContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=2102781688]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="BlindItem" parent="MarginContainer/VBoxContainer/SaveItemContainer" unique_id=1695458137 instance=ExtResource("4_l1anp")]
+layout_mode = 2
+
+[node name="BlindItem2" parent="MarginContainer/VBoxContainer/SaveItemContainer" unique_id=1880406154 instance=ExtResource("4_l1anp")]
+layout_mode = 2
+tier = 1
+
+[node name="BlindItem3" parent="MarginContainer/VBoxContainer/SaveItemContainer" unique_id=1873108786 instance=ExtResource("4_l1anp")]
+layout_mode = 2
+tier = 2
+
+[node name="EnterBlindButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1517557353]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Enter"
+
+[node name="BackButton" type="Button" parent="MarginContainer" unique_id=1486678007]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+text = "Go back"
+
+[node name="EffetctsLayer" parent="." unique_id=1789041077 instance=ExtResource("5_cyemi")]
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/EnterBlindButton" to="." method="_on_enter_blind_button_pressed"]
+[connection signal="pressed" from="MarginContainer/BackButton" to="." method="_on_back_button_pressed"]

@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://upappnud68h7"]
+
+[ext_resource type="PackedScene" uid="uid://rlafkxnmofu" path="res://components/ui/background/background.tscn" id="1_0hevk"]
+[ext_resource type="Script" uid="uid://c0jnxh0g7mncq" path="res://components/ui/round_selector/round_selector.gd" id="1_jel1w"]
+[ext_resource type="PackedScene" uid="uid://dt3dubsb87d4l" path="res://components/ui/round_status/round_status.tscn" id="2_jel1w"]
+[ext_resource type="Theme" uid="uid://djdwy8xkgg0bi" path="res://themes/colors/blue.tres" id="4_bot8e"]
+[ext_resource type="PackedScene" uid="uid://div2arn66eoe2" path="res://components/ui/round_selector/round_item/round_item.tscn" id="4_xvdgi"]
+[ext_resource type="PackedScene" uid="uid://ggrgcq2guctk" path="res://components/ui/effects/effetcts_layer.tscn" id="6_sjyoq"]
+
+[node name="RoundSelector" type="Control" unique_id=162800214]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jel1w")
+
+[node name="Background" parent="." unique_id=1504217354 instance=ExtResource("1_0hevk")]
+layout_mode = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1024681172]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 23.0
+text = "Round selector"
+fit_content = true
+autowrap_mode = 0
+
+[node name="RoundStatus" parent="." unique_id=1695146784 instance=ExtResource("2_jel1w")]
+unique_name_in_owner = true
+layout_mode = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1722772012]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -49.0
+offset_right = 40.0
+offset_bottom = 49.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 6
+
+[node name="DecrementItemButton" type="Button" parent="HBoxContainer" unique_id=747784437]
+layout_mode = 2
+size_flags_vertical = 4
+theme = ExtResource("4_bot8e")
+text = "<"
+
+[node name="RoundItemContainer" type="CenterContainer" parent="HBoxContainer" unique_id=1832909985]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="RoundItem" parent="HBoxContainer/RoundItemContainer" unique_id=995601041 instance=ExtResource("4_xvdgi")]
+layout_mode = 2
+
+[node name="IncrementItemButton" type="Button" parent="HBoxContainer" unique_id=1234171004]
+layout_mode = 2
+size_flags_vertical = 4
+theme = ExtResource("4_bot8e")
+text = ">"
+
+[node name="EffetctsLayer" parent="HBoxContainer/IncrementItemButton" unique_id=1789041077 instance=ExtResource("6_sjyoq")]
+
+[node name="BackButton" type="Button" parent="." unique_id=1486678007]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -31.0
+offset_right = 70.0
+grow_vertical = 0
+text = "Go back"
+
+[connection signal="pressed" from="HBoxContainer/DecrementItemButton" to="." method="_on_decrement_item_button_pressed"]
+[connection signal="start" from="HBoxContainer/RoundItemContainer/RoundItem" to="." method="_on_round_item_start"]
+[connection signal="pressed" from="HBoxContainer/IncrementItemButton" to="." method="_on_increment_item_button_pressed"]
+[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]

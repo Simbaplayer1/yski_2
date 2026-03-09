@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://droodckngs8rg"]
+
+[ext_resource type="Script" uid="uid://lj8o0rtdgnp3" path="res://components/game/round/round.gd" id="1_6nq6r"]
+[ext_resource type="PackedScene" uid="uid://rlafkxnmofu" path="res://components/ui/background/background.tscn" id="1_bqgpt"]
+[ext_resource type="PackedScene" uid="uid://bm5o7sogyash1" path="res://components/game/hand/enemy_hand/enemy_hand.tscn" id="3_0beut"]
+[ext_resource type="PackedScene" uid="uid://dqrtq7cmcy2lp" path="res://components/game/hand/user_hand/user_hand.tscn" id="3_311iv"]
+[ext_resource type="PackedScene" uid="uid://n4kfg2seq8am" path="res://components/game/discard_pile/discard_pile.tscn" id="5_oe0c3"]
+
+[node name="Round" type="Control" unique_id=308357387]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6nq6r")
+
+[node name="Background" parent="." unique_id=1504217354 instance=ExtResource("1_bqgpt")]
+layout_mode = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=665003450]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="MarginContainer" unique_id=1547982698]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="EnemyHand" parent="MarginContainer/VBoxContainer3" unique_id=1061737735 instance=ExtResource("3_0beut")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer3" unique_id=592866703]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 66.685)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 5
+text = "Enemies: 3"
+
+[node name="DiscardPile" parent="MarginContainer" unique_id=713902056 instance=ExtResource("5_oe0c3")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer" unique_id=1103974891]
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer2" unique_id=1920304115]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer2/HBoxContainer" unique_id=1437078810]
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 8
+text = "Options"
+
+[node name="WinButton" type="Button" parent="MarginContainer/VBoxContainer2/HBoxContainer" unique_id=392604540]
+layout_mode = 2
+text = "Win"
+
+[node name="DrawCardButton" type="Button" parent="MarginContainer/VBoxContainer2/HBoxContainer" unique_id=617444697]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 10
+text = "Draw card"
+
+[node name="UserHand" parent="MarginContainer/VBoxContainer2" unique_id=2053453872 instance=ExtResource("3_311iv")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[connection signal="update_enemy_hand" from="." to="MarginContainer/VBoxContainer3/EnemyHand" method="update_hand"]
+[connection signal="update_user_hand" from="." to="MarginContainer/VBoxContainer2/UserHand" method="update_hand"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer2/HBoxContainer/WinButton" to="." method="_on_win_button_pressed"]

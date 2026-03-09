@@ -1,0 +1,142 @@
+[gd_scene format=3 uid="uid://bhfabppbgst3n"]
+
+[ext_resource type="Script" uid="uid://rpud0gjg2cas" path="res://components/ui/save_selector/item/save_item.gd" id="1_al0k2"]
+[ext_resource type="Texture2D" uid="uid://s5aimioiubva" path="res://art/button.png" id="2_o4jg4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vu6l5"]
+atlas = ExtResource("2_o4jg4")
+region = Rect2(0, 0, 12, 12)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_o4jg4"]
+texture = SubResource("AtlasTexture_vu6l5")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 5.0
+expand_margin_top = 1.0
+expand_margin_bottom = 1.0
+region_rect = Rect2(0, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rjgu6"]
+atlas = ExtResource("2_o4jg4")
+region = Rect2(24, 0, 12, 12)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ge33f"]
+texture = SubResource("AtlasTexture_rjgu6")
+texture_margin_left = 2.0
+texture_margin_top = 3.0
+texture_margin_right = 2.0
+texture_margin_bottom = 4.0
+expand_margin_top = 1.0
+expand_margin_bottom = 1.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_rjgu6"]
+load_path = "res://.godot/imported/button.png-1f68e7b78177d0565448e8f1f83f3185.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ydht1"]
+atlas = SubResource("CompressedTexture2D_rjgu6")
+region = Rect2(12, 0, 12, 12)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1ycix"]
+texture = SubResource("AtlasTexture_ydht1")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 5.0
+expand_margin_top = 1.0
+expand_margin_bottom = 1.0
+region_rect = Rect2(0, 0, 12, 12)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6tb35"]
+texture = SubResource("AtlasTexture_rjgu6")
+texture_margin_left = 2.0
+texture_margin_top = 3.0
+texture_margin_right = 2.0
+texture_margin_bottom = 4.0
+expand_margin_top = 1.0
+expand_margin_bottom = 1.0
+
+[node name="VBoxContainer" type="VBoxContainer" unique_id=1974270288]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -39.0
+offset_right = 20.0
+offset_bottom = 39.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_al0k2")
+
+[node name="SaveIdLabel" type="RichTextLabel" parent="." unique_id=1687704014]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 8
+text = "Save 0"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+
+[node name="SaveItem" type="PanelContainer" parent="." unique_id=1625518586]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="SaveItem" unique_id=1895351000]
+layout_mode = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SaveItem/MarginContainer" unique_id=1980403006]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="SaveNameLabel" type="RichTextLabel" parent="SaveItem/MarginContainer/VBoxContainer" unique_id=1718126025]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/normal_font_size = 7
+text = "Name"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+
+[node name="ScoreLabel" type="RichTextLabel" parent="SaveItem/MarginContainer/VBoxContainer" unique_id=902594808]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/normal_font_size = 7
+text = "Score: 0"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SaveItem/MarginContainer/VBoxContainer" unique_id=1920677365]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="SelectButton" type="Button" parent="SaveItem/MarginContainer/VBoxContainer/VBoxContainer" unique_id=1540727477]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+theme_override_styles/normal = SubResource("StyleBoxTexture_o4jg4")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ge33f")
+theme_override_styles/hover = SubResource("StyleBoxTexture_1ycix")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_6tb35")
+text = "Select"
+
+[node name="DeleteButton" type="Button" parent="SaveItem/MarginContainer/VBoxContainer/VBoxContainer" unique_id=1579450949]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+theme_override_styles/normal = SubResource("StyleBoxTexture_o4jg4")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ge33f")
+theme_override_styles/hover = SubResource("StyleBoxTexture_1ycix")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_6tb35")
+text = "Delete"
+
+[connection signal="pressed" from="SaveItem/MarginContainer/VBoxContainer/VBoxContainer/SelectButton" to="." method="_on_select_button_pressed"]
+[connection signal="pressed" from="SaveItem/MarginContainer/VBoxContainer/VBoxContainer/DeleteButton" to="." method="_on_delete_button_pressed"]

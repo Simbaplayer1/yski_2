@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://cp0re7gtn0gkn"]
+
+[ext_resource type="Script" uid="uid://duol5g2p71yfi" path="res://components/ui/save_selector/save_selector.gd" id="1_hdfe8"]
+[ext_resource type="PackedScene" uid="uid://rlafkxnmofu" path="res://components/ui/background/background.tscn" id="2_iv1st"]
+[ext_resource type="Texture2D" uid="uid://dg4yc6fp8nebg" path="res://art/title.png" id="3_1jo4v"]
+[ext_resource type="PackedScene" uid="uid://bhfabppbgst3n" path="res://components/ui/save_selector/item/save_item.tscn" id="3_hqpq6"]
+
+[node name="SelectSave" type="Control" unique_id=453224989]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hdfe8")
+
+[node name="Background" parent="." unique_id=1504217354 instance=ExtResource("2_iv1st")]
+layout_mode = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=622580345]
+visible = false
+layout_mode = 1
+offset_right = 36.0
+offset_bottom = 23.0
+text = "Select save"
+fit_content = true
+autowrap_mode = 0
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=171986045]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1661953307]
+visible = false
+custom_minimum_size = Vector2(0, 25.82)
+layout_mode = 0
+offset_left = -29.5
+offset_top = 16.0
+offset_right = -3.6800003
+offset_bottom = 41.82
+texture = ExtResource("3_1jo4v")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=870849485]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2.5
+offset_right = 2.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=952288889]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=1034616838]
+layout_mode = 2
+text = "New save"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+
+[node name="SaveItemContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=11924757]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="SaveItem" parent="MarginContainer/VBoxContainer/SaveItemContainer" unique_id=1625518586 instance=ExtResource("3_hqpq6")]
+layout_mode = 2
+id = null
+
+[node name="SaveItem2" parent="MarginContainer/VBoxContainer/SaveItemContainer" unique_id=1072713624 instance=ExtResource("3_hqpq6")]
+layout_mode = 2
+id = null
+
+[node name="SaveItem3" parent="MarginContainer/VBoxContainer/SaveItemContainer" unique_id=1509841509 instance=ExtResource("3_hqpq6")]
+layout_mode = 2
+id = null
+
+[node name="BackButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1029121766]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Go back"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/BackButton" to="." method="_on_back_button_pressed"]

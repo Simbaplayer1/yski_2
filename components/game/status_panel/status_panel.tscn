@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://b32lvtlan6idx"]
+
+[ext_resource type="Script" uid="uid://cs482ct2ypmn4" path="res://components/game/status_panel/status_panel.gd" id="1_dyxgg"]
+
+[node name="StatusPanel" type="PanelContainer" unique_id=1273846695]
+script = ExtResource("1_dyxgg")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1379182183]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1433030780]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="BlindLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer" unique_id=799605819]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/normal_font_size = 6
+text = "Boss Blind"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=197743864]
+layout_mode = 2
+
+[node name="MoneyLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1786837469]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/normal_font_size = 6
+text = "Money $100"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+
+[node name="DirectionLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=566214850]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/normal_font_size = 6
+text = "->"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+
+[node name="ScoreLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1133532659]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/normal_font_size = 6
+text = "Score 2349"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=223623636]
+layout_mode = 2
+
+[node name="TurnCountLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1106864249]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/normal_font_size = 6
+text = "Turn 0"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+
+[node name="StackingActiveLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1835910341]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/normal_font_size = 6
+text = "..."
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+
+[node name="StackingCountLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1974835234]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/normal_font_size = 6
+text = "Stacking 0"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1

@@ -1,0 +1,140 @@
+[gd_scene format=3 uid="uid://c8j3yigvsbd60"]
+
+[ext_resource type="Script" uid="uid://r8i2m86u8shw" path="res://components/ui/save/save.gd" id="1_jj4dy"]
+[ext_resource type="PackedScene" uid="uid://rlafkxnmofu" path="res://components/ui/background/background.tscn" id="2_8ombq"]
+[ext_resource type="PackedScene" uid="uid://dt3dubsb87d4l" path="res://components/ui/round_status/round_status.tscn" id="3_8ombq"]
+[ext_resource type="PackedScene" uid="uid://ggrgcq2guctk" path="res://components/ui/effects/effetcts_layer.tscn" id="4_m4gob"]
+
+[node name="Save" type="Control" unique_id=308357387]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jj4dy")
+
+[node name="Background" parent="." unique_id=1504217354 instance=ExtResource("2_8ombq")]
+layout_mode = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1162935254]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="RoundStatus" parent="MarginContainer" unique_id=1695146784 instance=ExtResource("3_8ombq")]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=2008330072]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1463413569]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=509556166]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HSeparator3" type="HSeparator" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=1524356289]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=1417576142]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Save menu"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+
+[node name="HSeparator2" type="HSeparator" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=1553087076]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1518032319]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+alignment = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer/VBoxContainer3" unique_id=1297395515]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/VBoxContainer3/PanelContainer" unique_id=525972715]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/VBoxContainer3/PanelContainer/MarginContainer" unique_id=1988572956]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/VBoxContainer3/PanelContainer/MarginContainer/VBoxContainer" unique_id=1516573146]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="RunScoreLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/VBoxContainer3/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=514155470]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 2
+theme_override_font_sizes/normal_font_size = 6
+text = "Score
+"
+fit_content = true
+autowrap_mode = 0
+
+[node name="RunBlindLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/VBoxContainer3/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=991454187]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 6
+theme_override_font_sizes/normal_font_size = 6
+text = "Blind
+"
+fit_content = true
+autowrap_mode = 0
+
+[node name="RunMoneyLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/VBoxContainer3/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=143818201]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_font_sizes/normal_font_size = 6
+text = "Money"
+fit_content = true
+autowrap_mode = 0
+
+[node name="ContinueRunButton" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer3/PanelContainer/MarginContainer/VBoxContainer" unique_id=646313112]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Continue run"
+
+[node name="StartRunButton" type="Button" parent="MarginContainer/VBoxContainer/VBoxContainer3" unique_id=1117975279]
+layout_mode = 2
+text = "new run"
+
+[node name="HSeparator2" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=668120805]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BackButton" type="Button" parent="MarginContainer" unique_id=1541691637]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+text = "Go back"
+
+[node name="EffetctsLayer" parent="." unique_id=1789041077 instance=ExtResource("4_m4gob")]
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/VBoxContainer3/PanelContainer/MarginContainer/VBoxContainer/ContinueRunButton" to="." method="_on_continue_run_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/VBoxContainer3/StartRunButton" to="." method="_on_start_run_button_pressed"]
+[connection signal="pressed" from="MarginContainer/BackButton" to="." method="_on_back_button_pressed"]

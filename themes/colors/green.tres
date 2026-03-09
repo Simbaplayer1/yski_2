@@ -1,0 +1,16 @@
+[gd_resource type="Theme" format=3 uid="uid://bj5j1vat5si7x"]
+
+[ext_resource type="StyleBox" uid="uid://cewtdqtekxo2o" path="res://themes/button/green/green_hover.tres" id="1_o0nj4"]
+[ext_resource type="StyleBox" uid="uid://dccshvtorhy06" path="res://themes/button/green/green_hover_pressed.tres" id="2_s2685"]
+[ext_resource type="StyleBox" uid="uid://colh52yg6xppv" path="res://themes/button/green/green_normal.tres" id="3_yqdnq"]
+[ext_resource type="StyleBox" uid="uid://bvo15utwi06gp" path="res://themes/button/green/green_pressed.tres" id="4_2c11r"]
+[ext_resource type="StyleBox" uid="uid://68rxrepua5bq" path="res://themes/panels/green/green_panel.tres" id="5_s2685"]
+
+[resource]
+Button/styles/hover = ExtResource("1_o0nj4")
+Button/styles/hover_pressed = ExtResource("2_s2685")
+Button/styles/normal = ExtResource("3_yqdnq")
+Button/styles/pressed = ExtResource("4_2c11r")
+LineEdit/styles/normal = ExtResource("5_s2685")
+LineEdit/styles/read_only = ExtResource("5_s2685")
+PanelContainer/styles/panel = ExtResource("5_s2685")

@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="ColorSet" format=3 uid="uid://bahb7wijnhjhu"]
+
+[ext_resource type="Script" uid="uid://baynojsj0kr87" path="res://resource_scripts/round/card/card_color.gd" id="1_bfw38"]
+[ext_resource type="Script" uid="uid://co75mcvmybmvi" path="res://resource_scripts/round/card/color_set.gd" id="2_gynva"]
+
+[sub_resource type="Resource" id="Resource_bfw38"]
+script = ExtResource("1_bfw38")
+name = "Red"
+background = Color(0.7137255, 0.23529412, 0.20784314, 1)
+shadow = Color(0.50980395, 0.12941177, 0.11372549, 1)
+metadata/_custom_type_script = "uid://baynojsj0kr87"
+
+[sub_resource type="Resource" id="Resource_gynva"]
+script = ExtResource("1_bfw38")
+name = "Yellow"
+index = 1
+background = Color(0.81960785, 0.6666667, 0.22352941, 1)
+shadow = Color(0.61960787, 0.39607844, 0.1254902, 1)
+metadata/_custom_type_script = "uid://baynojsj0kr87"
+
+[sub_resource type="Resource" id="Resource_c08bd"]
+script = ExtResource("1_bfw38")
+name = "Green"
+index = 2
+background = Color(0.31764707, 0.53333336, 0.13333334, 1)
+shadow = Color(0.18431373, 0.4117647, 0.047058824, 1)
+metadata/_custom_type_script = "uid://baynojsj0kr87"
+
+[sub_resource type="Resource" id="Resource_tvaan"]
+script = ExtResource("1_bfw38")
+name = "Blue"
+index = 3
+background = Color(0.0627451, 0.3647059, 0.63529414, 1)
+shadow = Color(0.02745098, 0.28235295, 0.4862745, 1)
+metadata/_custom_type_script = "uid://baynojsj0kr87"
+
+[resource]
+script = ExtResource("2_gynva")
+name = "Base set"
+colors = Array[ExtResource("1_bfw38")]([SubResource("Resource_bfw38"), SubResource("Resource_gynva"), SubResource("Resource_c08bd"), SubResource("Resource_tvaan")])
+metadata/_custom_type_script = "uid://co75mcvmybmvi"

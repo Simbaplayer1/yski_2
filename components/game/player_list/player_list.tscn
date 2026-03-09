@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://c42c31cuop7ci"]
+
+[ext_resource type="Script" uid="uid://bu8h7p6xyp7sk" path="res://components/game/player_list/player_list.gd" id="1_mg4t8"]
+[ext_resource type="PackedScene" uid="uid://ubwah5r402r4" path="res://components/game/player_list/player_item/player_item.tscn" id="2_r2rrs"]
+
+[node name="PlayerList" type="PanelContainer" unique_id=1725880162]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 29.0
+grow_horizontal = 2
+script = ExtResource("1_mg4t8")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1690251619]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=246299174]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="PlayerItem" parent="MarginContainer/HBoxContainer" unique_id=548065734 instance=ExtResource("2_r2rrs")]
+layout_mode = 2
+
+[node name="PlayerItem2" parent="MarginContainer/HBoxContainer" unique_id=1579254667 instance=ExtResource("2_r2rrs")]
+layout_mode = 2
+
+[node name="PlayerItem3" parent="MarginContainer/HBoxContainer" unique_id=2036744782 instance=ExtResource("2_r2rrs")]
+layout_mode = 2
+
+[node name="PlayerItem4" parent="MarginContainer/HBoxContainer" unique_id=1406667319 instance=ExtResource("2_r2rrs")]
+layout_mode = 2
